@@ -1,0 +1,20 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Admin",
+      "email": "admin@shop.it",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": "2",
+      "name": "Giulia",
+      "email": "user@shop.it",
+      "password": "user123",
+      "role": "user"
+    }
+  ],
+  "products": [],
+  "orders": []
+}

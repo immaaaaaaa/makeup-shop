@@ -1,6 +1,11 @@
-import { Link } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { logout } from "../store/authSlice";
+import { Link, useNavigate } from "react-router-dom";
 
 function Navbar() {
+  const user = useSelector((state) => state.auth.user);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   return (
     <nav>
       <ul>
@@ -13,12 +18,32 @@ function Navbar() {
         <li>
           <Link to="/cart">Cart</Link>
         </li>
-        <li>
-          <Link to="/login">Login</Link>
-        </li>
-        <li>
-          <Link to="/register">Register</Link>
-        </li>
+        {user ? (
+          <>
+            <li>
+              <Link to="/profile">Profile</Link>
+            </li>
+            <li>
+              <button onClick={() => dispatch(logout())} navigate="/">
+                Logout
+              </button>
+            </li>
+          </>
+        ) : (
+          <>
+            <li>
+              <Link to="/login">Login</Link>
+            </li>
+            <li>
+              <Link to="/register">Register</Link>
+            </li>
+          </>
+        )}
+        {user && user.role === "admin" && (
+          <li>
+            <Link to="/admin">Admin</Link>
+          </li>
+        )}
       </ul>
     </nav>
   );

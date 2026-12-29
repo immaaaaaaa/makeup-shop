@@ -1,7 +1,19 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+const loadCart = () => {
+  try {
+    return JSON.parse(localStorage.getItem("cart")) || [];
+  } catch {
+    return [];
+  }
+};
+
+const saveCart = (items) => {
+  localStorage.setItem("cart", JSON.stringify(items));
+};
+
 const initialState = {
-  items: [],
+  items: loadCart(),
 };
 
 const cartSlice = createSlice({
@@ -24,14 +36,17 @@ const cartSlice = createSlice({
           quantity: 1,
         });
       }
+      saveCart(state.items);
     },
     removeFromCart: (state, action) => {
       state.items = state.items.filter((item) => item.uid !== action.payload);
+      saveCart(state.items);
     },
     increaseQuantity: (state, action) => {
       const item = state.items.find((item) => item.uid === action.payload);
       if (item) {
         item.quantity += 1;
+        saveCart(state.items);
       }
     },
     decreaseQuantity: (state, action) => {
@@ -41,10 +56,12 @@ const cartSlice = createSlice({
       item.quantity -= 1;
       if (item.quantity === 0) {
         state.items = state.items.filter((i) => i.uid !== action.payload);
+        saveCart(state.items);
       }
     },
     clearCart: (state) => {
       state.items = [];
+      saveCart(state.items);
     },
   },
 });

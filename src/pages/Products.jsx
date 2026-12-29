@@ -8,7 +8,7 @@ const ITEMS_PER_PAGE = 12; // Number of items to display per page
 function Products() {
   const dispatch = useDispatch();
   const { items, status, error } = useSelector((state) => state.products);
-
+  // liste per i menù
   const [currentPage, setCurrentPage] = useState(1);
   const [search, setSearch] = useState("");
   const [brand, setBrand] = useState("");
@@ -25,14 +25,36 @@ function Products() {
     window.scrollTo({ top: 0, behavior: "smooth" }); // Scroll to top when the page changes
   }, [currentPage]);
 
-  const filteredItems = items.filter((product) =>
-    product.name.toLowerCase().includes(search.toLowerCase()),
-  );
+  const brands = [...new Set(items.map((product) => product.brand))]
+    .filter(Boolean) // Filter out empty strings
+    .sort();
+  const types = [...new Set(items.map((product) => product.type))]
+    .filter(Boolean)
+    .sort();
+  //il fultro dei prodotti in base ai criteri di ricerca e filtro
+  const filteredItems = items.filter((product) => {
+    const matchesSearch = product.name
+      .toLowerCase()
+      .includes(search.toLowerCase());
+    const matchesBrand = brand === "" || product.brand === brand;
+    const matchesType = type === "" || product.type === type;
+    const matchesPrice = maxPrice === "" || product.price <= Number(maxPrice);
+    return matchesSearch && matchesBrand && matchesType && matchesPrice;
+  });
 
+  // PAGINAZIONE
   const totalPages = Math.ceil(filteredItems.length / ITEMS_PER_PAGE);
   const index = (currentPage - 1) * ITEMS_PER_PAGE;
   const paginatedItems = filteredItems.slice(index, index + ITEMS_PER_PAGE);
 
+  // Reset
+  const resetFilters = () => {
+    setSearch("");
+    setBrand("");
+    setType("");
+    setMaxPrice("");
+    setCurrentPage(1);
+  };
   if (status === "loading") return <div>Loading...</div>;
   if (error) return <div>Error: {error}</div>;
 
@@ -47,6 +69,46 @@ function Products() {
         }}
         placeholder="Search..."
       />
+      <select
+        value={brand}
+        onChange={(e) => {
+          setBrand(e.target.value);
+          setCurrentPage(1); // Reset to first page when brand filter changes
+        }}
+      >
+        <option value="">All Brands</option>
+        {brands.map((brand) => (
+          <option key={brand} value={brand}>
+            {brand}
+          </option>
+        ))}
+      </select>
+      <select
+        value={type}
+        onChange={(e) => {
+          setType(e.target.value);
+          setCurrentPage(1); // Reset to first page when type filter changes
+        }}
+      >
+        <option value="">All Types</option>
+        {types.map((type) => (
+          <option key={type} value={type}>
+            {type}
+          </option>
+        ))}
+      </select>
+
+      <input
+        type="number"
+        min="0"
+        value={maxPrice}
+        onChange={(e) => {
+          setMaxPrice(e.target.value);
+          setCurrentPage(1); // Reset to first page when max price filter changes
+        }}
+        placeholder="Max Price"
+      />
+
       <div className="product-grid">
         {paginatedItems.map((product) => (
           <ProductCard key={product.uid} product={product} />

@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../services/productThunks";
+import { addToCart } from "../store/cartSlice";
 
 function ProductDetail() {
   const { id } = useParams();
@@ -51,7 +52,7 @@ function ProductDetail() {
         </div>
       )}
       <Link to="/products">Back to Products</Link>
-      <button>Add to Cart</button>
+      <button onClick={() => dispatch(addToCart(product))}>Add to Cart</button>
     </div>
   );
 }

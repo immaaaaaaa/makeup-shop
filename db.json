@@ -16,5 +16,29 @@
     }
   ],
   "products": [],
-  "orders": []
+  "orders": [
+    {
+      "userId": "1",
+      "items": [
+        {
+          "uid": "api-998",
+          "name": "Fly With Me Mascara",
+          "brand": "nyx",
+          "price": 9,
+          "image": "https://www.nyxcosmetics.com/dw/image/v2/AANG_PRD/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dwd5e25f68/ProductImages/Eyes/Fly_With_Me_Mascara/800897141431_flywithmemascara_main.jpg?sw=390&sh=390&sm=fit",
+          "quantity": 3
+        }
+      ],
+      "total": 27,
+      "shipping": {
+        "fullName": "Immacolata",
+        "address": "Luigi Longo, ",
+        "city": "Adelfia",
+        "zip": "70010"
+      },
+      "date": "2026-12-29T17:10:59.026Z",
+      "id": "grS8qG-zZkw"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

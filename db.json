@@ -13,6 +13,13 @@
       "email": "user@shop.it",
       "password": "user123",
       "role": "user"
+    },
+    {
+      "name": "Immacolata",
+      "email": "cafagnaimma04@gmail.com",
+      "password": "user123",
+      "role": "user",
+      "id": "i_CmmcgKpWo"
     }
   ],
   "products": [],

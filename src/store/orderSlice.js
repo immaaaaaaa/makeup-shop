@@ -22,7 +22,12 @@ const orderSlice = createSlice({
       state.status = "failed";
       state.error = action.payload;
     },
+    ordersLoaded: (state, action) => {
+      state.status = "succeeded";
+      state.items = action.payload;
+    },
   },
 });
-export const { orderStart, orderSuccess, orderFailure } = orderSlice.actions;
+export const { orderStart, orderSuccess, orderFailure, ordersLoaded } =
+  orderSlice.actions;
 export default orderSlice.reducer;

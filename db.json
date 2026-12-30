@@ -38,6 +38,72 @@
       },
       "date": "2026-12-29T17:10:59.026Z",
       "id": "grS8qG-zZkw"
+    },
+    {
+      "userId": "2",
+      "items": [
+        {
+          "uid": "api-996",
+          "name": "Proof It! Waterproof Mascara Top Coat",
+          "brand": "nyx",
+          "price": 7,
+          "image": "https://www.nyxcosmetics.com/dw/image/v2/AANG_PRD/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dw31cb2063/ProductImages/Eyes/Proof_It_Waterproof_Mascara_Top_Coat/proofitwaterproofmascaratopcoat_main.jpg?sw=390&sh=390&sm=fit",
+          "quantity": 4
+        }
+      ],
+      "total": 28,
+      "shipping": {
+        "fullName": "Immacolata",
+        "address": "Luigi Longo, ",
+        "city": "Adelfia",
+        "zip": "70010"
+      },
+      "date": "2026-12-29T17:14:17.965Z",
+      "id": "ciISFmnitRg"
+    },
+    {
+      "userId": "2",
+      "items": [
+        {
+          "uid": "api-998",
+          "name": "Fly With Me Mascara",
+          "brand": "nyx",
+          "price": 9,
+          "image": "https://www.nyxcosmetics.com/dw/image/v2/AANG_PRD/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dwd5e25f68/ProductImages/Eyes/Fly_With_Me_Mascara/800897141431_flywithmemascara_main.jpg?sw=390&sh=390&sm=fit",
+          "quantity": 4
+        }
+      ],
+      "total": 36,
+      "shipping": {
+        "fullName": "Immacolata",
+        "address": "Luigi Longo, ",
+        "city": "Adelfia",
+        "zip": "70010"
+      },
+      "date": "2026-12-30T22:51:22.702Z",
+      "id": "jFtpqj5tIxE"
+    },
+    {
+      "userId": "2",
+      "items": [
+        {
+          "uid": "api-994",
+          "name": "Double Stacked Mascara",
+          "brand": "nyx",
+          "price": 15,
+          "image": "https://www.nyxcosmetics.com/dw/image/v2/AANG_PRD/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dw255fbdae/ProductImages/2016/Eyes/Double_Stacked_Mascara/doublestackedmascara_main.jpg?sw=390&sh=390&sm=fit",
+          "quantity": 3
+        }
+      ],
+      "total": 45,
+      "shipping": {
+        "fullName": "Immacolata",
+        "address": "Luigi Longo, ",
+        "city": "Adelfia",
+        "zip": "70010"
+      },
+      "date": "2026-12-30T22:54:09.087Z",
+      "id": "MC2_LdjyH-w"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

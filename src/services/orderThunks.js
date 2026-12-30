@@ -1,5 +1,10 @@
-import { createOrderRequest } from "./orderService";
-import { orderStart, orderSuccess, orderFailure } from "../store/orderSlice";
+import { createOrderRequest, fetchOrdersRequest } from "./orderService";
+import {
+  orderStart,
+  orderSuccess,
+  orderFailure,
+  ordersLoaded,
+} from "../store/orderSlice";
 
 export const createOrder = (order) => async (dispatch) => {
   dispatch(orderStart());
@@ -10,5 +15,15 @@ export const createOrder = (order) => async (dispatch) => {
   } catch (error) {
     dispatch(orderFailure(error.message));
     return false;
+  }
+};
+
+export const fetchOrders = (userId) => async (dispatch) => {
+  dispatch(orderStart());
+  try {
+    const orders = await fetchOrdersRequest(userId);
+    dispatch(ordersLoaded(orders));
+  } catch (error) {
+    dispatch(orderFailure(error.message));
   }
 };

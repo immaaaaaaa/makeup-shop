@@ -11,3 +11,11 @@ export async function createOrderRequest(order) {
   }
   return response.json();
 }
+export async function fetchOrdersRequest(userId) {
+  const response = await fetch(`${API_URL}/orders`);
+  if (!response.ok) {
+    throw new Error("Failed to load orders");
+  }
+  const orders = await response.json();
+  return orders.filter((order) => order.userId === userId);
+}

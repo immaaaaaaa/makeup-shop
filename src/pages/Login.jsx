@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link, useLocation } from "react-router-dom";
 import { login } from "../services/authThunks";
 import { useDispatch, useSelector } from "react-redux";
 
 function Login() {
+  const location = useLocation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { user, status, error } = useSelector((state) => state.auth);
@@ -14,9 +15,9 @@ function Login() {
 
   useEffect(() => {
     if (user !== null) {
-      navigate("/");
+      navigate(location.state?.from ?? "/", { replace: true });
     }
-  }, [user, navigate]);
+  }, [user, navigate, location]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -50,7 +51,7 @@ function Login() {
   };
 
   return (
-    <div>
+    <div className="form-page">
       <h1>Login</h1>
       <form onSubmit={handleSubmit} noValidate>
         <div>
@@ -81,6 +82,12 @@ function Login() {
         {errors.email && <p style={{ color: "red" }}>{errors.email}</p>}
         {errors.password && <p style={{ color: "red" }}>{errors.password}</p>}
       </form>
+      <p>
+        New here?
+        <Link to="/register" state={location.state}>
+          Create an account
+        </Link>
+      </p>
     </div>
   );
 }

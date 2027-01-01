@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../services/productThunks";
 import ProductCard from "../components/ProductCard";
 import { useState, useEffect } from "react";
-
+import { useSearchParams } from "react-router-dom";
 const ITEMS_PER_PAGE = 12; // Number of items to display per page
 
 function Products() {
@@ -10,10 +10,15 @@ function Products() {
   const { items, status, error } = useSelector((state) => state.products);
   // liste per i menù
   const [currentPage, setCurrentPage] = useState(1);
-  const [search, setSearch] = useState("");
   const [brand, setBrand] = useState("");
   const [type, setType] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get("q") ?? "";
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search]);
 
   useEffect(() => {
     if (status === "idle") {
@@ -49,7 +54,7 @@ function Products() {
 
   // Reset
   const resetFilters = () => {
-    setSearch("");
+    setSearchParams({});
     setBrand("");
     setType("");
     setMaxPrice("");
@@ -61,74 +66,80 @@ function Products() {
   return (
     <div>
       <h1>Products</h1>
-      <input
-        value={search}
-        onChange={(e) => {
-          setSearch(e.target.value);
-          setCurrentPage(1); // Reset to first page when search changes
-        }}
-        placeholder="Search..."
-      />
-      <select
-        value={brand}
-        onChange={(e) => {
-          setBrand(e.target.value);
-          setCurrentPage(1); // Reset to first page when brand filter changes
-        }}
-      >
-        <option value="">All Brands</option>
-        {brands.map((brand) => (
-          <option key={brand} value={brand}>
-            {brand}
-          </option>
-        ))}
-      </select>
-      <select
-        value={type}
-        onChange={(e) => {
-          setType(e.target.value);
-          setCurrentPage(1); // Reset to first page when type filter changes
-        }}
-      >
-        <option value="">All Types</option>
-        {types.map((type) => (
-          <option key={type} value={type}>
-            {type}
-          </option>
-        ))}
-      </select>
+      <div className="catalog">
+        <aside className="filters">
+          <select
+            value={brand}
+            onChange={(e) => {
+              setBrand(e.target.value);
+              setCurrentPage(1); // Reset to first page when brand filter changes
+            }}
+          >
+            <option value="">All Brands</option>
+            {brands.map((brand) => (
+              <option key={brand} value={brand}>
+                {brand}
+              </option>
+            ))}
+          </select>
+          <select
+            value={type}
+            onChange={(e) => {
+              setType(e.target.value);
+              setCurrentPage(1); // Reset to first page when type filter changes
+            }}
+          >
+            <option value="">All Types</option>
+            {types.map((type) => (
+              <option key={type} value={type}>
+                {type}
+              </option>
+            ))}
+          </select>
 
-      <input
-        type="number"
-        min="0"
-        value={maxPrice}
-        onChange={(e) => {
-          setMaxPrice(e.target.value);
-          setCurrentPage(1); // Reset to first page when max price filter changes
-        }}
-        placeholder="Max Price"
-      />
-
-      <div className="product-grid">
-        {paginatedItems.map((product) => (
-          <ProductCard key={product.uid} product={product} />
-        ))}
+          <input
+            type="number"
+            min="0"
+            value={maxPrice}
+            onChange={(e) => {
+              setMaxPrice(e.target.value);
+              setCurrentPage(1); // Reset to first page when max price filter changes
+            }}
+            placeholder="Max Price"
+          />
+          <button onClick={resetFilters}>Reset filters</button>
+        </aside>
+        <section>
+          {filteredItems.length === 0 ? (
+            <p>No products found.</p>
+          ) : (
+            <>
+              <div className="product-grid">
+                {paginatedItems.map((product) => (
+                  <ProductCard key={product.uid} product={product} />
+                ))}
+              </div>
+              <div className="pagination">
+                <button
+                  disabled={currentPage === 1}
+                  onClick={() => setCurrentPage(currentPage - 1)}
+                >
+                  Previous
+                </button>
+                <span>
+                  {currentPage} of {totalPages}
+                </span>
+                <button
+                  disabled={currentPage >= totalPages}
+                  onClick={() => setCurrentPage(currentPage + 1)}
+                >
+                  Next
+                </button>
+              </div>
+            </>
+          )}
+        </section>
       </div>
-      <button
-        disabled={currentPage === 1}
-        onClick={() => setCurrentPage(currentPage - 1)}
-      >
-        Previous
-      </button>
-      <span>
-        {currentPage} of {totalPages}
-      </span>
-      <button
-        disabled={currentPage >= totalPages}
-        onClick={() => setCurrentPage(currentPage + 1)}
-      >
-        Next
-      </button>
     </div>
   );
 }

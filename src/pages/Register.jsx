@@ -65,7 +65,7 @@ function Register() {
   };
 
   return (
-    <div>
+    <div className="form-page">
       <h1>Register</h1>
       <form onSubmit={handleSubmit} noValidate>
         <div>

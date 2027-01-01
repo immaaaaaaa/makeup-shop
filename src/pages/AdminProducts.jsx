@@ -101,7 +101,7 @@ function AdminProducts() {
   if (status === "idle" || status === "loading") return <div>Loading...</div>;
 
   return (
-    <div>
+    <div className="form-page">
       <h1>Manage products</h1>
 
       <h2>{editingId ? "Edit product" : "New product"}</h2>

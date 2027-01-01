@@ -22,30 +22,7 @@
       "id": "i_CmmcgKpWo"
     }
   ],
-  "products": [
-    {
-      "id": "1",
-      "name": "Glow Lip Oil",
-      "brand": "immacolata",
-      "price": 12,
-      "type": "lip_gloss",
-      "image": "/no-image.png",
-      "description": "Our first homemade product",
-      "rating": null,
-      "tags": []
-    },
-    {
-      "name": "Imma",
-      "brand": "immina",
-      "type": "lip oil",
-      "price": 15,
-      "image": "/no-image.jpg",
-      "description": "sfhsdjfh",
-      "rating": null,
-      "tags": [],
-      "id": "T-eqdUmyiJs"
-    }
-  ],
+  "products": [],
   "orders": [
     {
       "userId": "1",
@@ -134,6 +111,44 @@
       },
       "date": "2026-12-30T22:54:09.087Z",
       "id": "MC2_LdjyH-w"
+    },
+    {
+      "userId": "2",
+      "items": [
+        {
+          "uid": "api-992",
+          "name": "The Skinny Mascara",
+          "brand": "nyx",
+          "price": 7,
+          "image": "https://www.nyxcosmetics.com/dw/image/v2/AANG_PRD/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dwcb91e11f/ProductImages/Eyes/The_Skinny_Mascara/theskinnymascara_main.jpg?sw=390&sh=390&sm=fit",
+          "quantity": 1
+        },
+        {
+          "uid": "api-978",
+          "name": "Precision Brow Pencil",
+          "brand": "nyx",
+          "price": 10,
+          "image": "https://www.nyxcosmetics.com/dw/image/v2/AANG_PRD/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dw9929b8e6/ProductImages/2017/Eyes/Precision_Brow_Pencil/precisionbrowpencil_main.jpg?sw=390&sh=390&sm=fit",
+          "quantity": 3
+        },
+        {
+          "uid": "api-958",
+          "name": "Retractable Eye Liner",
+          "brand": "nyx",
+          "price": 5,
+          "image": "https://www.nyxcosmetics.com/dw/image/v2/AANG_PRD/on/demandware.static/-/Sites-cpd-nyxusa-master-catalog/default/dw83169760/ProductImages/Eyes/Retractable_Eye_Liner/retractableeyeliner_main.jpg?sw=390&sh=390&sm=fit",
+          "quantity": 3
+        }
+      ],
+      "total": 52,
+      "shipping": {
+        "fullName": "Immacolata",
+        "address": "Luigi Longo, ",
+        "city": "Adelfia",
+        "zip": "70010"
+      },
+      "date": "2027-01-01T15:00:44.389Z",
+      "id": "GKjIKBvUPlo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -29,7 +29,7 @@ function ProductDetail() {
   }
 
   return (
-    <div>
+    <div className="detail">
       <img
         onError={(e) => {
           if (!e.target.src.endsWith("/no-image.png")) {

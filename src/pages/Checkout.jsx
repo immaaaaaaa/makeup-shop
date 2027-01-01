@@ -80,7 +80,7 @@ function Checkout() {
   }
 
   return (
-    <div>
+    <div className="form-page">
       <h1>Checkout</h1>
       <p>Total: ${total.toFixed(2)}</p>
       <form onSubmit={handleSubmit} noValidate>

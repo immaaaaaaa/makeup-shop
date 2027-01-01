@@ -4,12 +4,13 @@ function ProductCard({ product }) {
   return (
     <div>
       <img
+        width="200"
         src={product.image}
         alt={product.name}
         loading="lazy"
         onError={(e) => {
           e.target.onerror = null;
-          e.target.src = "/no-image.png";
+          e.target.src = "/no-image.jpg";
         }}
       />
       <h2>{product.name}</h2>

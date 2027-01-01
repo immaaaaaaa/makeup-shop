@@ -32,8 +32,9 @@ function ProductDetail() {
     <div>
       <img
         onError={(e) => {
-          e.target.onerror = null;
-          e.target.src = "/no-image.png";
+          if (!e.target.src.endsWith("/no-image.png")) {
+            e.target.src = "/no-image.png";
+          }
         }}
         src={product.image}
         alt={product.name}

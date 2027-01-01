@@ -30,3 +30,12 @@ export const fetchApiProducts = async () => {
     .filter((product) => ALLOWED_BRANDS.includes(product.brand?.toLowerCase()))
     .filter((product) => product.price > 0); // Filter out products with price <= 0
 };
+
+export async function fetchLocalProducts() {
+  const response = await fetch("http://localhost:3001/products");
+  if (!response.ok) {
+    throw new Error("Failed to load local products");
+  }
+  const data = await response.json();
+  return data.map((p) => ({ ...p, uid: `local-${p.id}`, source: "local" }));
+}

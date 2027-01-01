@@ -22,7 +22,19 @@
       "id": "i_CmmcgKpWo"
     }
   ],
-  "products": [],
+  "products": [
+    {
+      "id": "1",
+      "name": "Glow Lip Oil",
+      "brand": "immacolata",
+      "price": 12,
+      "type": "lip_gloss",
+      "image": "/no-image.png",
+      "description": "Our first homemade product",
+      "rating": null,
+      "tags": []
+    }
+  ],
   "orders": [
     {
       "userId": "1",

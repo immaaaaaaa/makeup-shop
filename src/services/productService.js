@@ -39,3 +39,30 @@ export async function fetchLocalProducts() {
   const data = await response.json();
   return data.map((p) => ({ ...p, uid: `local-${p.id}`, source: "local" }));
 }
+
+const PRODUCTS_URL = "http://localhost:3001/products";
+
+export async function createProductRequest(product) {
+  const response = await fetch(PRODUCTS_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(product),
+  });
+  if (!response.ok) throw new Error("Create failed");
+  return response.json();
+}
+
+export async function updateProductRequest(id, product) {
+  const response = await fetch(`${PRODUCTS_URL}/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(product),
+  });
+  if (!response.ok) throw new Error("Update failed");
+  return response.json();
+}
+
+export async function deleteProductRequest(id) {
+  const response = await fetch(`${PRODUCTS_URL}/${id}`, { method: "DELETE" });
+  if (!response.ok) throw new Error("Delete failed");
+}
